@@ -1,0 +1,211 @@
+{
+  "info": {
+    "_postman_id": "inv-mgmt-api-v1",
+    "name": "Inventory Management API",
+    "description": "Full CRUD API for Product Inventory Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            },
+            "description": "Fetch all products. Supports query params: ?category=Electronics&sort=createdAt:desc&search=laptop"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products (Filtered)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?category=Electronics&sort=price:desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "category", "value": "Electronics" },
+                { "key": "sort", "value": "price:desc" }
+              ]
+            },
+            "description": "Fetch products filtered by category and sorted by price descending"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products (Search)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?search=laptop",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "search", "value": "laptop" }
+              ]
+            },
+            "description": "Search products by name or description"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Fetch a single product by its MongoDB ObjectId"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.success && res.data._id) {",
+                  "    pm.collectionVariables.set('productId', res.data._id);",
+                  "    pm.test('Product created — ID saved', () => pm.expect(res.success).to.be.true);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MacBook Pro M4\",\n  \"description\": \"Apple's latest professional laptop with M4 chip, 16GB RAM, 512GB SSD. Perfect for developers and creative professionals.\",\n  \"category\": \"Electronics\",\n  \"price\": 1999.99,\n  \"status\": \"In Stock\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            },
+            "description": "Create a new product. Automatically saves the created product ID for subsequent requests."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product (Full)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"MacBook Pro M4 Max\",\n  \"description\": \"Updated: Apple's pro laptop with M4 Max chip, 36GB RAM, 1TB SSD.\",\n  \"category\": \"Electronics\",\n  \"price\": 2899.99,\n  \"status\": \"In Stock\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Full update of a product"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product (Partial)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1799.99,\n  \"status\": \"Out of Stock\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Partial update — change only specific fields"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Delete a product by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Non-existent Product (404 Test)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/000000000000000000000000",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "000000000000000000000000"]
+            },
+            "description": "Test 404 error response for a non-existent product"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product (Validation Error Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"AB\",\n  \"description\": \"\",\n  \"category\": \"InvalidCategory\",\n  \"price\": -10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"]
+            },
+            "description": "Test validation errors — short name, empty description, invalid category, negative price"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
