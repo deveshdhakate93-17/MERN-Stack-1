@@ -102,7 +102,7 @@ function Toast({ toast, onClose }) {
         borderRadius: '0.875rem',
         background: 'var(--color-surface)',
         border: '1px solid var(--color-border)',
-        boxShadow: '0 8px 32px rgba(83, 74, 183, 0.12)',
+        boxShadow: '0 8px 32px rgba(24, 95, 165, 0.1)',
         backdropFilter: 'blur(12px)',
         minWidth: '300px',
         maxWidth: '420px',
@@ -116,7 +116,7 @@ function Toast({ toast, onClose }) {
           flex: 1,
           fontSize: '0.875rem',
           fontWeight: 500,
-          color: 'var(--color-text-primary)',
+          color: 'var(--color-body)',
           lineHeight: 1.4,
         }}
       >
@@ -127,15 +127,15 @@ function Toast({ toast, onClose }) {
         style={{
           background: 'none',
           border: 'none',
-          color: 'var(--color-muted)',
+          color: 'var(--color-border)',
           cursor: 'pointer',
           padding: '0.25rem',
           borderRadius: '0.375rem',
           transition: 'color 0.2s',
           flexShrink: 0,
         }}
-        onMouseEnter={(e) => (e.target.style.color = 'var(--color-text-primary)')}
-        onMouseLeave={(e) => (e.target.style.color = 'var(--color-muted)')}
+        onMouseEnter={(e) => (e.target.style.color = 'var(--color-body)')}
+        onMouseLeave={(e) => (e.target.style.color = 'var(--color-border)')}
         aria-label="Close notification"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

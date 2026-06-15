@@ -86,7 +86,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(38, 33, 92, 0.4)',
+        background: 'rgba(4, 44, 83, 0.45)',
         padding: '1rem',
       }}
     >
@@ -115,7 +115,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
             style={{
               fontSize: '1.375rem',
               fontWeight: 700,
-              color: 'var(--color-text-primary)',
+              color: 'var(--color-heading)',
             }}
           >
             {isEditing ? 'Edit Product' : 'Add New Product'}
@@ -125,18 +125,18 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
             style={{
               background: 'none',
               border: 'none',
-              color: 'var(--color-muted)',
+              color: 'var(--color-border)',
               cursor: 'pointer',
               padding: '0.375rem',
               borderRadius: '0.5rem',
               transition: 'all 0.2s',
             }}
             onMouseEnter={(e) => {
-              e.target.style.color = 'var(--color-text-primary)';
-              e.target.style.background = 'var(--color-card)';
+              e.target.style.color = 'var(--color-body)';
+              e.target.style.background = 'var(--color-surface-tinted)';
             }}
             onMouseLeave={(e) => {
-              e.target.style.color = 'var(--color-muted)';
+              e.target.style.color = 'var(--color-border)';
               e.target.style.background = 'none';
             }}
             aria-label="Close form"
@@ -177,7 +177,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
                 color:
                   form.description.length > 450
                     ? 'var(--color-status-alert)'
-                    : 'var(--color-muted)',
+                    : 'var(--color-border)',
                 alignSelf: 'flex-end',
                 marginTop: '0.25rem',
               }}
@@ -197,7 +197,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
                 style={{
                   cursor: 'pointer',
                   appearance: 'none',
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238b87c0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23B5D4F4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
                   backgroundRepeat: 'no-repeat',
                   backgroundPosition: 'right 0.875rem center',
                   paddingRight: '2.5rem',
@@ -222,7 +222,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
                     left: '0.875rem',
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    color: 'var(--color-muted)',
+                    color: 'var(--color-border)',
                     fontSize: '0.875rem',
                     fontWeight: 600,
                     pointerEvents: 'none',
@@ -280,7 +280,7 @@ export default function ProductForm({ isOpen, onClose, onSubmit, editProduct }) 
                         ? s === 'In Stock'
                           ? 'var(--color-status-ok)'
                           : 'var(--color-status-alert)'
-                        : 'var(--color-text-secondary)',
+                        : 'var(--color-accent)',
                   }}
                 >
                   {s === 'In Stock' ? '● ' : '○ '}
@@ -339,7 +339,7 @@ function FormField({ label, error, children }) {
         style={{
           fontSize: '0.8125rem',
           fontWeight: 600,
-          color: 'var(--color-text-secondary)',
+          color: 'var(--color-heading)',
           letterSpacing: '0.025em',
         }}
       >

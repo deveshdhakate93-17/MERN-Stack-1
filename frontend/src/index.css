@@ -2,22 +2,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Design Tokens for Lavender + Purple & Pink Theme */
+  /* Design Tokens — Ocean Blue Theme */
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-page-bg: #f5f0ff;
-  --color-surface: #ede8ff;
-  --color-card: #d8d0f8;
-  --color-primary: #534AB7;
-  --color-primary-hover: #7F77DD;
-  --color-accent-pink: #D4537E;
-  --color-text-primary: #26215C;
-  --color-text-secondary: #8b87c0;
-  --color-muted: #AFA9EC;
+  --color-bg-page: #F0F4F8;
+  --color-surface: #FFFFFF;
+  --color-surface-tinted: #E6F1FB;
+  --color-border: #B5D4F4;
+  --color-accent: #378ADD;
+  --color-primary: #185FA5;
+  --color-heading: #0C447C;
+  --color-body: #042C53;
 
   /* Semantic aliases (for Tailwind usage) */
-  --background: var(--color-page-bg);
-  --text: var(--color-text-primary);
+  --background: var(--color-bg-page);
+  --text: var(--color-body);
 
   /* Status colors (preserved for badges & toasts) */
   --color-status-ok: #2ecc71;
@@ -26,26 +25,24 @@
   --color-status-alert-bg: rgba(231, 76, 110, 0.12);
   --color-status-warn: #e6a817;
   --color-status-warn-bg: rgba(230, 168, 23, 0.12);
-  --color-status-info: #534AB7;
-  --color-status-info-bg: rgba(83, 74, 183, 0.12);
+  --color-status-info: #185FA5;
+  --color-status-info-bg: rgba(24, 95, 165, 0.12);
 
-  --color-border: rgba(175, 169, 236, 0.35);
-  --color-border-focus: rgba(83, 74, 183, 0.5);
+  --color-border-focus: rgba(55, 138, 221, 0.5);
 
-  --color-gradient-start: #534AB7;
-  --color-gradient-end: #D4537E;
+  --color-gradient-start: #185FA5;
+  --color-gradient-end: #378ADD;
 }
 
 :root {
-  --page-bg: #f5f0ff;
-  --surface: #ede8ff;
-  --card: #d8d0f8;
-  --primary: #534AB7;
-  --primary-hover: #7F77DD;
-  --accent-pink: #D4537E;
-  --text-primary: #26215C;
-  --text-secondary: #8b87c0;
-  --muted: #AFA9EC;
+  --page-bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --surface-tinted: #E6F1FB;
+  --border: #B5D4F4;
+  --accent: #378ADD;
+  --primary: #185FA5;
+  --heading: #0C447C;
+  --body: #042C53;
 }
 
 /* ─── Global Reset & Base ─────────────────────────────── */
@@ -65,8 +62,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-page-bg);
-  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  color: var(--color-body);
   min-height: 100vh;
   line-height: 1.6;
 }
@@ -76,24 +73,24 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-page-bg);
+  background: var(--color-bg-page);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-muted);
+  background: var(--color-border);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--color-accent);
 }
 
 /* ─── Glassmorphism Utility ───────────────────────────── */
 .glass {
-  background: var(--color-card);
+  background: var(--color-surface);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  box-shadow: 0 4px 24px rgba(83, 74, 183, 0.08);
+  box-shadow: 0 4px 24px rgba(24, 95, 165, 0.06);
 }
 
 .glass-hover {
@@ -103,21 +100,21 @@ body {
 .glass-hover:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 12px 40px rgba(83, 74, 183, 0.12),
-    0 0 20px rgba(83, 74, 183, 0.08);
-  border-color: rgba(83, 74, 183, 0.35);
-  background: rgba(216, 208, 248, 0.85);
+    0 12px 40px rgba(24, 95, 165, 0.1),
+    0 0 20px rgba(24, 95, 165, 0.06);
+  border-color: rgba(55, 138, 221, 0.5);
+  background: var(--color-surface-tinted);
 }
 
 /* ─── Glow Effects ────────────────────────────────────── */
 .glow-blue {
-  box-shadow: 0 0 20px rgba(83, 74, 183, 0.2);
+  box-shadow: 0 0 20px rgba(24, 95, 165, 0.15);
 }
 
 .glow-border-focus:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.2), 0 0 20px rgba(83, 74, 183, 0.08);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.2), 0 0 20px rgba(55, 138, 221, 0.08);
 }
 
 /* ─── Animations ──────────────────────────────────────── */
@@ -181,10 +178,10 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 5px rgba(83, 74, 183, 0.15);
+    box-shadow: 0 0 5px rgba(24, 95, 165, 0.12);
   }
   50% {
-    box-shadow: 0 0 20px rgba(83, 74, 183, 0.3);
+    box-shadow: 0 0 20px rgba(24, 95, 165, 0.25);
   }
 }
 
@@ -200,9 +197,9 @@ body {
 .animate-shimmer {
   background: linear-gradient(
     90deg,
-    var(--color-surface) 25%,
-    rgba(175, 169, 236, 0.18) 50%,
-    var(--color-surface) 75%
+    var(--color-surface-tinted) 25%,
+    var(--color-border) 50%,
+    var(--color-surface-tinted) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
@@ -252,7 +249,7 @@ body {
 
 /* ─── Gradient Text ───────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-gradient-start), var(--color-gradient-end));
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -260,7 +257,7 @@ body {
 
 /* ─── Button Base ─────────────────────────────────────── */
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent-pink));
+  background: var(--color-primary);
   color: white;
   font-weight: 600;
   padding: 0.625rem 1.5rem;
@@ -274,8 +271,8 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(83, 74, 183, 0.3);
-  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-accent-pink));
+  box-shadow: 0 8px 25px rgba(24, 95, 165, 0.3);
+  background: #1a6dba;
 }
 
 .btn-primary:active {
@@ -284,7 +281,7 @@ body {
 
 .btn-secondary {
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--color-accent);
   font-weight: 500;
   padding: 0.625rem 1.5rem;
   border-radius: 0.75rem;
@@ -295,9 +292,9 @@ body {
 }
 
 .btn-secondary:hover {
-  background: var(--color-surface);
-  color: var(--color-text-primary);
-  border-color: rgba(83, 74, 183, 0.3);
+  background: var(--color-surface-tinted);
+  color: var(--color-primary);
+  border-color: var(--color-accent);
 }
 
 .btn-danger {
@@ -321,29 +318,29 @@ body {
 .input-base {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: var(--color-page-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  color: var(--color-text-primary);
+  color: var(--color-body);
   font-family: var(--font-sans);
   font-size: 0.875rem;
   transition: all 0.3s ease;
 }
 
 .input-base::placeholder {
-  color: var(--color-muted);
+  color: var(--color-border);
 }
 
 .input-base:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(83, 74, 183, 0.15), 0 0 20px rgba(83, 74, 183, 0.06);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.15), 0 0 20px rgba(55, 138, 221, 0.06);
 }
 
-/* ─── Select option styling for light theme ──────────── */
+/* ─── Select option styling ──────────────────────────── */
 .input-base option {
-  background: var(--color-page-bg);
-  color: var(--color-text-primary);
+  background: var(--color-surface);
+  color: var(--color-body);
 }
 
 /* ─── Badge ───────────────────────────────────────────── */
@@ -374,6 +371,6 @@ body {
 }
 
 .badge-category {
-  background: rgba(83, 74, 183, 0.12);
+  background: rgba(24, 95, 165, 0.1);
   color: var(--color-primary);
 }

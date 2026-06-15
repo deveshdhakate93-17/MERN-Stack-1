@@ -39,7 +39,7 @@ export default function ProductCard({ product, onEdit, onDelete }) {
           borderRadius: '50%',
           background: isInStock
             ? 'radial-gradient(circle, rgba(46, 204, 113, 0.12), transparent)'
-            : 'radial-gradient(circle, rgba(212, 83, 126, 0.12), transparent)',
+            : 'radial-gradient(circle, rgba(231, 76, 110, 0.12), transparent)',
           pointerEvents: 'none',
         }}
       />
@@ -72,7 +72,7 @@ export default function ProductCard({ product, onEdit, onDelete }) {
         style={{
           fontSize: '1.125rem',
           fontWeight: 700,
-          color: 'var(--color-text-primary)',
+          color: 'var(--color-heading)',
           lineHeight: 1.3,
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -86,13 +86,14 @@ export default function ProductCard({ product, onEdit, onDelete }) {
       <p
         style={{
           fontSize: '0.8125rem',
-          color: 'var(--color-text-secondary)',
+          color: 'var(--color-body)',
           lineHeight: 1.5,
           display: '-webkit-box',
           WebkitLineClamp: 2,
           WebkitBoxOrient: 'vertical',
           overflow: 'hidden',
           minHeight: '2.4rem',
+          opacity: 0.75,
         }}
       >
         {product.description}
@@ -119,7 +120,7 @@ export default function ProductCard({ product, onEdit, onDelete }) {
         <span
           style={{
             fontSize: '0.6875rem',
-            color: 'var(--color-muted)',
+            color: 'var(--color-accent)',
           }}
         >
           {formatDate(product.createdAt)}

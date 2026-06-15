@@ -64,7 +64,7 @@ export default function SearchFilter({ onFilterChange, activeFilters }) {
               left: '0.875rem',
               top: '50%',
               transform: 'translateY(-50%)',
-              color: 'var(--color-muted)',
+              color: 'var(--color-border)',
               pointerEvents: 'none',
             }}
           >
@@ -92,7 +92,7 @@ export default function SearchFilter({ onFilterChange, activeFilters }) {
             style={{
               cursor: 'pointer',
               appearance: 'none',
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238b87c0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23B5D4F4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'right 0.875rem center',
               paddingRight: '2.5rem',
@@ -137,22 +137,22 @@ export default function SearchFilter({ onFilterChange, activeFilters }) {
                   ? 'var(--color-primary)'
                   : 'var(--color-border)',
                 background: isActive
-                  ? 'rgba(83, 74, 183, 0.12)'
+                  ? 'rgba(24, 95, 165, 0.1)'
                   : 'transparent',
                 color: isActive
                   ? 'var(--color-primary)'
-                  : 'var(--color-text-secondary)',
+                  : 'var(--color-accent)',
               }}
               onMouseEnter={(e) => {
                 if (!isActive) {
-                  e.target.style.borderColor = 'rgba(83, 74, 183, 0.3)';
-                  e.target.style.color = 'var(--color-text-primary)';
+                  e.target.style.borderColor = 'var(--color-accent)';
+                  e.target.style.color = 'var(--color-primary)';
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isActive) {
                   e.target.style.borderColor = 'var(--color-border)';
-                  e.target.style.color = 'var(--color-text-secondary)';
+                  e.target.style.color = 'var(--color-accent)';
                 }
               }}
             >

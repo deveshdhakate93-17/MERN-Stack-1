@@ -27,7 +27,7 @@ export default function EmptyState({ onAddClick, hasFilters }) {
             width="80"
             height="60"
             rx="8"
-            stroke="var(--color-muted)"
+            stroke="var(--color-border)"
             strokeWidth="2"
             strokeDasharray="6 4"
             opacity="0.5"
@@ -47,7 +47,7 @@ export default function EmptyState({ onAddClick, hasFilters }) {
             width="60"
             height="3"
             rx="1.5"
-            fill="var(--color-muted)"
+            fill="var(--color-border)"
             opacity="0.25"
           />
           <rect
@@ -56,7 +56,7 @@ export default function EmptyState({ onAddClick, hasFilters }) {
             width="44"
             height="3"
             rx="1.5"
-            fill="var(--color-muted)"
+            fill="var(--color-border)"
             opacity="0.2"
           />
           <rect
@@ -65,14 +65,14 @@ export default function EmptyState({ onAddClick, hasFilters }) {
             width="20"
             height="8"
             rx="4"
-            fill="var(--color-accent-pink)"
+            fill="var(--color-accent)"
             opacity="0.25"
           />
           <circle
             cx="85"
             cy="30"
             r="18"
-            fill="var(--color-surface)"
+            fill="var(--color-surface-tinted)"
             stroke="var(--color-primary)"
             strokeWidth="2"
             opacity="0.8"
@@ -90,7 +90,7 @@ export default function EmptyState({ onAddClick, hasFilters }) {
         style={{
           fontSize: '1.25rem',
           fontWeight: 700,
-          color: 'var(--color-text-primary)',
+          color: 'var(--color-heading)',
         }}
       >
         {hasFilters ? 'No matching products' : 'No products yet'}
@@ -99,9 +99,10 @@ export default function EmptyState({ onAddClick, hasFilters }) {
       <p
         style={{
           fontSize: '0.875rem',
-          color: 'var(--color-text-secondary)',
+          color: 'var(--color-body)',
           maxWidth: '320px',
           lineHeight: 1.6,
+          opacity: 0.75,
         }}
       >
         {hasFilters

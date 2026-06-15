@@ -90,7 +90,7 @@ export default function Dashboard() {
     <div
       style={{
         minHeight: '100vh',
-        background: 'var(--color-page-bg)',
+        background: 'var(--color-bg-page)',
       }}
     >
       {/* Background decorative elements */}
@@ -102,7 +102,7 @@ export default function Dashboard() {
           width: '40%',
           height: '40%',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(83, 74, 183, 0.08), transparent 70%)',
+          background: 'radial-gradient(circle, rgba(24, 95, 165, 0.06), transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -115,7 +115,7 @@ export default function Dashboard() {
           width: '50%',
           height: '50%',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(212, 83, 126, 0.06), transparent 70%)',
+          background: 'radial-gradient(circle, rgba(55, 138, 221, 0.05), transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -153,12 +153,12 @@ export default function Dashboard() {
               }}
             >
               <span className="gradient-text">Inventory</span>{' '}
-              <span style={{ color: 'var(--color-text-primary)' }}>Dashboard</span>
+              <span style={{ color: 'var(--color-heading)' }}>Dashboard</span>
             </h1>
             <p
               style={{
                 fontSize: '0.875rem',
-                color: 'var(--color-text-secondary)',
+                color: 'var(--color-accent)',
               }}
             >
               Manage your product inventory with ease
@@ -278,7 +278,7 @@ export default function Dashboard() {
               textAlign: 'center',
               marginTop: '1.5rem',
               fontSize: '0.8125rem',
-              color: 'var(--color-muted)',
+              color: 'var(--color-accent)',
             }}
           >
             Showing {products.length} product{products.length !== 1 ? 's' : ''}

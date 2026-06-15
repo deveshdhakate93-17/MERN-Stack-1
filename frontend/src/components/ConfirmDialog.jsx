@@ -12,7 +12,7 @@ export default function ConfirmDialog({ isOpen, onClose, onConfirm, product }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'rgba(38, 33, 92, 0.4)',
+        background: 'rgba(4, 44, 83, 0.45)',
         padding: '1rem',
       }}
     >
@@ -68,7 +68,7 @@ export default function ConfirmDialog({ isOpen, onClose, onConfirm, product }) {
           style={{
             fontSize: '1.125rem',
             fontWeight: 700,
-            color: 'var(--color-text-primary)',
+            color: 'var(--color-heading)',
             marginBottom: '0.5rem',
           }}
         >
@@ -78,13 +78,13 @@ export default function ConfirmDialog({ isOpen, onClose, onConfirm, product }) {
         <p
           style={{
             fontSize: '0.875rem',
-            color: 'var(--color-text-secondary)',
+            color: 'var(--color-body)',
             marginBottom: '1.75rem',
             lineHeight: 1.5,
           }}
         >
           Are you sure you want to delete{' '}
-          <strong style={{ color: 'var(--color-text-primary)' }}>
+          <strong style={{ color: 'var(--color-heading)' }}>
             "{product.name}"
           </strong>
           ? This action cannot be undone.

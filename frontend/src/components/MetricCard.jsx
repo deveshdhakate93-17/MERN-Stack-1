@@ -1,9 +1,9 @@
 export default function MetricCard({ icon, label, value, trend, color = 'blue' }) {
   const colorStyles = {
     blue: {
-      iconBg: 'rgba(83, 74, 183, 0.12)',
+      iconBg: 'rgba(24, 95, 165, 0.1)',
       iconColor: 'var(--color-primary)',
-      gradient: 'linear-gradient(135deg, rgba(83, 74, 183, 0.08), rgba(175, 169, 236, 0.06))',
+      gradient: 'linear-gradient(135deg, rgba(24, 95, 165, 0.06), rgba(55, 138, 221, 0.04))',
     },
     emerald: {
       iconBg: 'rgba(46, 204, 113, 0.12)',
@@ -11,9 +11,9 @@ export default function MetricCard({ icon, label, value, trend, color = 'blue' }
       gradient: 'linear-gradient(135deg, rgba(46, 204, 113, 0.08), rgba(46, 204, 113, 0.04))',
     },
     rose: {
-      iconBg: 'rgba(212, 83, 126, 0.12)',
-      iconColor: 'var(--color-accent-pink)',
-      gradient: 'linear-gradient(135deg, rgba(212, 83, 126, 0.08), rgba(212, 83, 126, 0.04))',
+      iconBg: 'rgba(231, 76, 110, 0.12)',
+      iconColor: 'var(--color-status-alert)',
+      gradient: 'linear-gradient(135deg, rgba(231, 76, 110, 0.08), rgba(231, 76, 110, 0.04))',
     },
     amber: {
       iconBg: 'rgba(230, 168, 23, 0.12)',
@@ -92,7 +92,7 @@ export default function MetricCard({ icon, label, value, trend, color = 'blue' }
             fontWeight: 800,
             lineHeight: 1.2,
             letterSpacing: '-0.02em',
-            color: 'var(--color-text-primary)',
+            color: 'var(--color-heading)',
             marginBottom: '0.25rem',
           }}
         >
@@ -103,7 +103,7 @@ export default function MetricCard({ icon, label, value, trend, color = 'blue' }
           style={{
             fontSize: '0.8125rem',
             fontWeight: 500,
-            color: 'var(--color-text-secondary)',
+            color: 'var(--color-accent)',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
           }}

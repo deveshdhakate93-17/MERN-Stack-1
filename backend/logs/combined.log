@@ -12,3 +12,5 @@
 {"level":"info","message":"🚀 MongoDB Connected Successfully: 127.0.0.1","service":"inventory-api","timestamp":"2026-06-14 20:33:49"}
 {"level":"info","message":"Server running in development mode on port 5000","service":"inventory-api","timestamp":"2026-06-14 20:45:01"}
 {"level":"info","message":"🚀 MongoDB Connected Successfully: 127.0.0.1","service":"inventory-api","timestamp":"2026-06-14 20:45:01"}
+{"level":"info","message":"Server running in development mode on port 5000","service":"inventory-api","timestamp":"2026-06-15 08:35:27"}
+{"level":"info","message":"🚀 MongoDB Connected Successfully: 127.0.0.1","service":"inventory-api","timestamp":"2026-06-15 08:35:28"}
